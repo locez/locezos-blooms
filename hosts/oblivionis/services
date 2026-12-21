@@ -1,0 +1,5 @@
+# Enabled systemd services for oblivionis
+sshd.service
+systemd-timesyncd.service
+nftables-load.service
+fail2ban.service

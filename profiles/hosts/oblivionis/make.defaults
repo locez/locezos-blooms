@@ -1,0 +1,2 @@
+# Hardware & host-specific defaults for oblivionis (x86_64)
+# Run 'cpuid2cpuflags' on oblivionis to populate CPU_FLAGS_X86
