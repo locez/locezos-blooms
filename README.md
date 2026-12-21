@@ -74,7 +74,7 @@ make -C ~/locezos install NAME=myos
 myos seed ~/myos-blooms
 
 # 3. Scaffold your first host (and optionally add custom mixins under profiles/mixins/<name>/)
-myos init --preset vps --binhost official
+myos init --preset server --binhost official
 myos bloom && myos weave --sync
 ```
 
@@ -88,8 +88,8 @@ You can define your own mixins under `profiles/mixins/<name>/` (independent of u
 
 ```bash
 # Locally on Gentoo:
-locezos init my-vps --preset vps --binhost official
+locezos init my-server --preset server --binhost official
 
 # Or remotely over SSH (even wiping & reinstalling from Debian/Ubuntu):
-locezos deploy root@my-vps.example.com --preset vps
+locezos deploy root@my-server.example.com --preset server
 ```
