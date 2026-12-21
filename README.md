@@ -18,9 +18,11 @@
 
 | Host | Arch | Role | Active Mixins |
 | :--- | :--- | :--- | :--- |
-| **`gentoo`** | `x86_64` | Main workstation (Ryzen 9 9950X3D · RTX 5070 Ti + Radeon 610M · ZFS · XanMod · `distccd`) | `base`, `tools`, `gentoo-dev`, `dev`, `ai`, `containers`, `embedded`, `desktop-plasma`, `input`, `im`, `media`, `streaming`, `gaming` |
-| **`mortis`** | `aarch64` | LAN ARM64 server/SBC (RK3588 · cross-distcc client → `gentoo` · K8s/network stack) | `base`, `containers` |
-| **`oblivionis`** | `x86_64` | Public VPS (4 vCPU · 11 GiB RAM · signed Gentoo `binpkg` · `sshd` + `nftables` + `fail2ban`) | `binpkg`, `base`, `tools`, `hardening` |
+| **`gentoo`** | `x86_64` | Main workstation (Ryzen 9 9950X3D · RTX 5070 Ti + Radeon 610M · ZFS · XanMod · `distccd`) | `base*`, `tools*`, `gentoo-dev`, `dev`, `ai`, `containers`, `embedded`, `desktop-plasma*`, `cjk*`, `input`, `im`, `media*`, `streaming`, `gaming` |
+| **`mortis`** | `aarch64` | LAN ARM64 server/SBC (RK3588 · cross-distcc client → `gentoo` · K8s/network stack) | `base*`, `containers` |
+| **`oblivionis`** | `x86_64` | Public VPS (4 vCPU · 11 GiB RAM · signed Gentoo `binpkg` · `sshd` + `nftables` + `fail2ban`) | `binpkg`, `base*`, `tools*`, `hardening` |
+
+> `*` Extended via custom garden mixins in [`profiles/mixins/`](profiles/mixins/) (`base`, `tools`, `desktop-plasma`, `cjk`, `media`) that inherit `locezos:mixins/*` via `parent` and add personal tools without polluting upstream.
 
 ---
 

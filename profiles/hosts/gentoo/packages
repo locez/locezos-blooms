@@ -1,4 +1,5 @@
 app-admin/eclean-kernel
+dev-util/bbe
 gui-wm/denial-bin
 media-libs/nvidia-vaapi-driver
 sci-ml/llama-cpp

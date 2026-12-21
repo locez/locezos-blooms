@@ -1,5 +1,5 @@
 gentoo:default/linux/amd64/23.0/systemd
 locezos:mixins/binpkg
-locezos:mixins/base
-locezos:mixins/tools
+../../mixins/base
+../../mixins/tools
 locezos:mixins/hardening

@@ -1,0 +1,22 @@
+# Personal garden mixins extending upstream locezos:mixins/*
+
+[base]
+overlays = ["locez"]
+summary = "Extends locezos:mixins/base with tsshd (from ::locez overlay)"
+
+[tools]
+arches = ["amd64"]
+summary = "Extends locezos:mixins/tools with yadm & dust"
+
+[desktop-plasma]
+arches = ["amd64"]
+summary = "Extends locezos:mixins/desktop-plasma with Ghostty, Chrome, YubiKey, NFS/Samba & remote desktop"
+
+[cjk]
+arches = ["amd64"]
+summary = "Extends locezos:mixins/cjk with LXGW WenKai font"
+
+[media]
+arches = ["amd64"]
+overlays = ["locez"]
+summary = "Extends locezos:mixins/media with Cider, QQMusic & kotonoha lyrics overlay"

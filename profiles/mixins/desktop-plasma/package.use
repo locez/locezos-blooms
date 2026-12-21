@@ -1,0 +1,3 @@
+# Required by ghostty / pango / samba
+media-libs/freetype harfbuzz
+net-libs/ngtcp2 gnutls

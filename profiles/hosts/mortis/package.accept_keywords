@@ -1,1 +1,2 @@
+# ipvsadm has no arm64 keyword in ::gentoo (needed for k0s/kube-proxy IPVS)
 sys-cluster/ipvsadm **
