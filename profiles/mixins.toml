@@ -1,9 +1,5 @@
 # Personal garden mixins extending upstream locezos:mixins/*
 
-[base]
-overlays = ["locez"]
-summary = "+tsshd"
-
 [tools]
 arches = ["amd64"]
 summary = "+yadm, dust"

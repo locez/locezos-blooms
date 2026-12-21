@@ -1,5 +1,6 @@
 gentoo:default/linux/amd64/23.0/desktop/plasma/systemd
-../../mixins/base
+locezos:mixins/base
+locezos:mixins/tsshd
 ../../mixins/tools
 locezos:mixins/gentoo-dev
 locezos:mixins/dev
