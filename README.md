@@ -2,7 +2,7 @@
 
 # 🌸 locezos-blooms ✦
 
-**Declarative Gentoo Fleet Configurations Powered by [LocezOS](https://github.com/locez/locezos)**
+**Declarative Gentoo Garden Powered by [LocezOS](https://github.com/locez/locezos)**
 
 ![Gentoo](https://img.shields.io/badge/Gentoo-Cross--Repo%20Profiles-ff9ec7?style=flat-square&logo=gentoo&logoColor=white)
 ![Arch](https://img.shields.io/badge/Arch-x86__64%20%7C%20aarch64-c8a2ff?style=flat-square)
@@ -14,7 +14,7 @@
 
 ---
 
-## ✦ Fleet
+## ✦ Garden
 
 | Host | Arch | Role | Active Mixins |
 | :--- | :--- | :--- | :--- |
@@ -43,14 +43,14 @@ locezos:mixins/hardening
 
 ---
 
-## ✦ Quickstart (Or Fork as Your Own Fleet!)
+## ✦ Quickstart (Or Seed Your Own Garden!)
 
 ```bash
 # 1. Install the upstream LocezOS CLI (optionally with your own command alias, e.g. NAME=myos)
 git clone https://github.com/locez/locezos.git ~/locezos
 make -C ~/locezos install
 
-# 2. Clone this fleet (or your own fork) and bind it as your default fleet
+# 2. Clone this garden (or your own fork) and bind it as your default garden
 git clone https://github.com/locez/locezos-blooms.git ~/locezos-blooms
 make -C ~/locezos-blooms link
 
@@ -61,28 +61,28 @@ locezos bloom
 locezos weave
 ```
 
-### Start your own fleet from scratch (recommended)
+### Start your own garden from scratch (recommended)
 
 ```bash
-# 1. Install the upstream LocezOS CLI (optionally with your own command alias, e.g. NAME=irortos)
+# 1. Install the upstream LocezOS CLI (optionally with your own command alias, e.g. NAME=myos)
 git clone https://github.com/locez/locezos.git ~/locezos
-make -C ~/locezos install NAME=irortos
+make -C ~/locezos install NAME=myos
 
-# 2. Seed your own empty fleet repository (auto-links ~/.config/locezos/fleet)
-irortos seed ~/irortos-blooms
+# 2. Seed your own empty garden repository (auto-links ~/.config/locezos/garden)
+myos seed ~/myos-blooms
 
 # 3. Scaffold your first host (and optionally add custom mixins under profiles/mixins/<name>/)
-irortos init --preset vps --binhost official
-irortos bloom && irortos weave --sync
+myos init --preset vps --binhost official
+myos bloom && myos weave --sync
 ```
 
-### Custom Mixins inside Your Fleet
+### Custom Mixins inside Your Garden
 
 You can define your own mixins under `profiles/mixins/<name>/` (independent of upstream `locezos`):
-- **Brand-new mixin**: put `packages` / `package.use` / `make.defaults` under `profiles/mixins/homelab/`, then use `../../mixins/homelab` (or `irortos init --mixins binpkg,base,homelab`).
+- **Brand-new mixin**: put `packages` / `package.use` / `make.defaults` under `profiles/mixins/homelab/`, then use `../../mixins/homelab` (or `myos init --mixins binpkg,base,homelab`).
 - **Extend or override an upstream mixin**: create `profiles/mixins/tools/` with `locezos:mixins/tools` in its `parent` file plus your own additions or `-cat/pkg` exclusions!
 
-### Adding a new machine to your fleet
+### Adding a new machine to your garden
 
 ```bash
 # Locally on Gentoo:

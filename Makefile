@@ -1,11 +1,11 @@
 HOST ?= $(shell hostname)
-CLI  := locezos --fleet $(CURDIR) --host $(HOST)
+CLI  := locezos --garden $(CURDIR) --host $(HOST)
 
 .PHONY: help link card status bloom bloom-dry weave weave-world prune diff gather seal
 
 help:
-	@echo "locezos-blooms — Personal LocezOS fleet repository"
-	@echo "  make link          Bind this repo as the default fleet (~/.config/locezos/fleet)"
+	@echo "locezos-blooms — Personal LocezOS garden repository"
+	@echo "  make link          Bind this repo as the default garden (~/.config/locezos/garden)"
 	@echo "  make card          Show host card"
 	@echo "  make status        Inspect drift"
 	@echo "  make bloom         Reconcile configs"
@@ -15,8 +15,8 @@ help:
 
 link:
 	@mkdir -p "$(HOME)/.config/locezos"
-	@printf '%s\n' "$(CURDIR)" > "$(HOME)/.config/locezos/fleet"
-	@echo "Linked default LocezOS fleet -> $(CURDIR)"
+	@printf '%s\n' "$(CURDIR)" > "$(HOME)/.config/locezos/garden"
+	@echo "Linked default LocezOS garden -> $(CURDIR)"
 
 card:
 	@$(CLI) card
