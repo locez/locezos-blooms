@@ -61,6 +61,27 @@ locezos bloom
 locezos weave
 ```
 
+### Start your own fleet from scratch (recommended)
+
+```bash
+# 1. Install the upstream LocezOS CLI (optionally with your own command alias, e.g. NAME=irortos)
+git clone https://github.com/locez/locezos.git ~/locezos
+make -C ~/locezos install NAME=irortos
+
+# 2. Seed your own empty fleet repository (auto-links ~/.config/locezos/fleet)
+irortos seed ~/irortos-blooms
+
+# 3. Scaffold your first host (and optionally add custom mixins under profiles/mixins/<name>/)
+irortos init --preset vps --binhost official
+irortos bloom && irortos weave --sync
+```
+
+### Custom Mixins inside Your Fleet
+
+You can define your own mixins under `profiles/mixins/<name>/` (independent of upstream `locezos`):
+- **Brand-new mixin**: put `packages` / `package.use` / `make.defaults` under `profiles/mixins/homelab/`, then use `../../mixins/homelab` (or `irortos init --mixins binpkg,base,homelab`).
+- **Extend or override an upstream mixin**: create `profiles/mixins/tools/` with `locezos:mixins/tools` in its `parent` file plus your own additions or `-cat/pkg` exclusions!
+
 ### Adding a new machine to your fleet
 
 ```bash
