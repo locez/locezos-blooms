@@ -1,5 +1,3 @@
-# Enabled systemd services for oblivionis
+# Enabled systemd services for oblivionis (hardening mixin units inherited automatically)
 sshd.service
 systemd-timesyncd.service
-nftables-load.service
-fail2ban.service
