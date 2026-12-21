@@ -2,21 +2,21 @@
 
 [base]
 overlays = ["locez"]
-summary = "Extends locezos:mixins/base with tsshd (from ::locez overlay)"
+summary = "+tsshd"
 
 [tools]
 arches = ["amd64"]
-summary = "Extends locezos:mixins/tools with yadm & dust"
+summary = "+yadm, dust"
 
 [desktop-plasma]
 arches = ["amd64"]
-summary = "Extends locezos:mixins/desktop-plasma with Ghostty, Chrome, YubiKey, NFS/Samba & remote desktop"
+summary = "+ghostty, chrome, yubikey, nfs/smb, rdp"
 
 [cjk]
 arches = ["amd64"]
-summary = "Extends locezos:mixins/cjk with LXGW WenKai font"
+summary = "+lxgw-wenkai font"
 
 [media]
 arches = ["amd64"]
 overlays = ["locez"]
-summary = "Extends locezos:mixins/media with Cider, QQMusic & kotonoha lyrics overlay"
+summary = "+cider, qqmusic, kotonoha"
