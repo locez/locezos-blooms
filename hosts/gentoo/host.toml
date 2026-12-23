@@ -1,12 +1,7 @@
-# LocezOS unified host manifest — gentoo (x86_64 workstation · Ryzen 9 9950X3D · RTX 5070 Ti · ZFS · Plasma)
-# Single source of truth for this host. Verify edits with:
-#   locezos -H gentoo doctor verify --no-strict && locezos -H gentoo bloom --dry-run --diff
-
 [host]
 arch = "amd64"
 mixins = [
   "base",
-  "tsshd",
   "tools",
   "gentoo-dev",
   "dev",
@@ -71,6 +66,8 @@ packages = [
   "dev-util/bbe",
   "gui-wm/denial-bin",
   "media-libs/nvidia-vaapi-driver",
+  "net-misc/tssh",
+  "net-misc/tsshd",
   "sci-ml/llama-cpp",
   "sys-apps/hwinfo",
   "sys-apps/kexec-tools",

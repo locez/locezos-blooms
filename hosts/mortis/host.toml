@@ -4,7 +4,7 @@
 
 [host]
 arch = "arm64"
-mixins = ["base", "tsshd", "containers"]
+mixins = ["base", "containers"]
 
 [hardware]
 cpu_flags = [
@@ -41,6 +41,7 @@ packages = [
   "net-firewall/ipset",
   "net-misc/bridge-utils",
   "net-misc/networkmanager",
+  "net-misc/tsshd",
   "sys-apps/gptfdisk",
   "sys-apps/lm-sensors",
   "sys-block/zram-init",

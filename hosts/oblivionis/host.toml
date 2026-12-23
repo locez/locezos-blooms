@@ -4,7 +4,7 @@
 
 [host]
 arch = "amd64"
-mixins = ["binpkg", "base", "tsshd", "tools", "hardening"]
+mixins = ["binpkg", "base", "tools", "hardening"]
 
 [hardware]
 make_jobs = 4
@@ -13,6 +13,7 @@ make_jobs = 4
 binhost = "official"
 mirror = "official"
 emerge_jobs = 4
+packages = ["net-misc/tsshd"]
 
 [portage.keywords]
 "*/*::locez" = "~amd64"
@@ -23,6 +24,7 @@ enable = ["sshd.service"]
 [network]
 ssh_port = 22
 open_tcp_ports = [22]
+open_udp_ports = ["61001-61999"]
 forward_policy = "drop"
 
 [etc.motd]
