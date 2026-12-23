@@ -1,2 +1,0 @@
-# Allow packages from the locez overlay
-*/*::locez ~amd64

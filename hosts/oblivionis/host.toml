@@ -1,0 +1,32 @@
+# LocezOS unified host manifest — oblivionis (x86_64 public VPS · binpkg + hardening)
+# Single source of truth for this host. Verify edits with:
+#   locezos -H oblivionis doctor verify && locezos -H oblivionis bloom --dry-run --diff
+
+[host]
+arch = "amd64"
+mixins = ["binpkg", "base", "tsshd", "tools", "hardening"]
+
+[hardware]
+binhost = "official"
+gentoo_mirror = "official"
+make_jobs = 4
+emerge_jobs = 4
+
+[portage.keywords]
+"*/*::locez" = "~amd64"
+
+[services]
+enable = ["sshd.service"]
+
+[network]
+ssh_port = 22
+open_tcp_ports = [22]
+forward_policy = "drop"
+
+[etc.motd]
+content = """
+╭───────────────────────────────────────────────────────╮
+│  ✿  Welcome to LocezOS · oblivionis (x86_64)  ✦       │
+│     May your uptime stay long & deploys stay clean    │
+╰───────────────────────────────────────────────────────╯
+"""

@@ -1,4 +1,0 @@
-gentoo:default/linux/arm64/23.0/systemd
-locezos:mixins/base
-locezos:mixins/tsshd
-locezos:mixins/containers
