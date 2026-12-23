@@ -22,9 +22,9 @@ cpu_flags = [
   "vfpv4",
 ]
 make_jobs = 28
-emerge_jobs = 4
 
 [portage]
+emerge_jobs = 4
 packages = [
   "app-containers/cni-plugins",
   "app-misc/resolve-march-native",

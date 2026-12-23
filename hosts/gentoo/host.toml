@@ -4,7 +4,6 @@
 
 [host]
 arch = "amd64"
-base_profile = "gentoo:default/linux/amd64/23.0/desktop/plasma/systemd"
 mixins = [
   "base",
   "tsshd",
@@ -63,9 +62,10 @@ cpu_flags = [
 ]
 video_cards = ["amdgpu", "radeonsi", "nvidia"]
 make_jobs = 24
-emerge_jobs = 4
 
 [portage]
+base_profile = "gentoo:default/linux/amd64/23.0/desktop/plasma/systemd"
+emerge_jobs = 4
 packages = [
   "app-admin/eclean-kernel",
   "dev-util/bbe",
@@ -117,6 +117,9 @@ RUSTFLAGS = "-C target-cpu=native -C opt-level=3 -C link-arg=-fuse-ld=mold"
 "media-libs/nv-codec-headers" = "~amd64"
 "media-libs/nvidia-vaapi-driver" = "~amd64"
 
+[portage.eselect]
+pinentry = "pinentry-qt6"
+
 [services]
 enable = [
   "bluetooth.service",
@@ -131,9 +134,6 @@ disable = [
   "systemd-networkd-wait-online.service",
 ]
 user_enable = ["gpg-agent.socket", "gpg-agent-ssh.socket"]
-
-[services.eselect]
-pinentry = "pinentry-qt6"
 
 [etc."dispatch-conf.conf"]
 content = """

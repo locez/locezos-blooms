@@ -17,8 +17,8 @@ Custom garden mixins extending upstream `locezos:mixins/*` live in `profiles/mix
 ## 3-Rule AI Editing Contract (Zero Mistakes, Zero Omissions)
 
 1. **Rule 1 — Semantic Intent → Semantic Section in `hosts/<host>/host.toml`**
-   - Express OS/Portage intent in the matching semantic section (`[host]`, `[hardware]`, `[portage]`, `[services]`, `[system]`, `[users.<name>]`, `[network]`, `[storage]`).
-   - Hardware flags (`cpu_flags`, `video_cards`, `input_devices`, `l10n`) belong in `[hardware]` (auto-compiled with `"-* "` reset prefix). Only **incremental** profile appends that must NOT reset parent defaults (e.g. `INPUT_DEVICES = "wacom"` on `gentoo`, which appends to Plasma's `libinput`) belong in `[portage.make_defaults]` — **never duplicate a `[hardware]` variable in `[portage.make_defaults]`**.
+   - Express distro-agnostic OS intent in `[host]` (`arch`, `mixins`), `[hardware]` (`cpu_flags`, `video_cards`, `input_devices`, `make_jobs`), `[services]` (`enable`/`disable`/`user_enable`/`user_disable`), `[system]`, `[users.<name>]`, `[network]`, `[storage]`; express ALL Portage/Gentoo semantics (`base_profile`, `binhost`, `mirror`, `emerge_jobs`, `v3`, `l10n`, `packages`, `exclude`, `overlays`, `use`, `keywords`, `mask`, `make_conf`, `make_defaults`, `crossdev`, `eselect`) in `[portage]`.
+   - Hardware flags (`cpu_flags`, `video_cards`, `input_devices`) belong in `[hardware]` (auto-compiled with `"-* "` reset prefix). Only **incremental** profile appends that must NOT reset parent defaults (e.g. `INPUT_DEVICES = "wacom"` on `gentoo`, which appends to Plasma's `libinput`) belong in `[portage.make_defaults]` — **never duplicate a `[hardware]` / `[portage].l10n` variable in `[portage.make_defaults]`**.
 2. **Rule 2 — Any Config File → `[etc."..."]` or `[files."/..."]` (NEVER Untracked Loose Files)**
    - Declare **every** managed config file under `/etc`, `/etc/portage/{env,package.env,sets.conf,smart-live-rebuild.conf,patches,postsync.d,...}`, `/boot/loader`, or `/usr/local` in `host.toml` via `[etc."<rel>"]` (including `[etc."portage/..."]`) or `[files."/<abs>"]`.
    - Use inline `content` for concise UTF-8 files (`<= 16` lines & `<= 1 KiB`), and host-relative `source = "etc/..."` for large, binary, or script files (`.tmpl` and octal `mode` supported).
@@ -40,7 +40,8 @@ Custom garden mixins extending upstream `locezos:mixins/*` live in `profiles/mix
 | Portage `env/`, `package.env/`, `sets.conf`, `patches/`, `bashrc`, … | `[etc."portage/<rel>"]` or `[files."/etc/portage/<rel>"]` | `locezos -H <h> bloom portage --dry-run --diff` |
 | Any `/etc/*` config file | `[etc."<rel>"]` (`content` ≤16L or `source = "etc/..."`, optional `mode`) | `locezos -H <h> bloom etc --dry-run --diff` |
 | `/boot/loader/*` or `/usr/local/*` file | `[files."/boot/loader/..."]` or `[files."/usr/local/..."]` | `locezos -H <h> bloom etc --dry-run --diff` |
-| Systemd services / `eselect` | `[services]` (`enable`, `disable`, `user_enable`, `user_disable`, `[services.eselect]`) | `locezos -H <h> bloom services --dry-run` |
+| Portage profile, binhost, mirror, `v3`, `l10n`, `eselect` | `[portage]` (`base_profile`, `binhost`, `mirror`, `emerge_jobs`, `v3`, `l10n`, `[portage.eselect]`) | `locezos -H <h> bloom --dry-run --diff` |
+| Systemd services | `[services]` (`enable`, `disable`, `user_enable`, `user_disable`) | `locezos -H <h> bloom services --dry-run` |
 | Firewall ports (`hardening` mixin) | `[network]` (`ssh_port`, `open_tcp_ports`, `open_udp_ports`, `forward_policy`) | `locezos -H <h> bloom etc --dry-run --diff` |
 | Hostname / TZ / locale / users / TRIM | `[system]`, `[users.<name>]`, `[storage]` (`trim = true\|false`) | `locezos -H <h> bloom --dry-run --diff` |
 | Fleet-wide personal mixin change | `profiles/mixins/<name>/` (or upstream `~/locezos/profiles/mixins/` if universal) | `locezos doctor lint` |

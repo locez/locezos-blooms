@@ -7,9 +7,11 @@ arch = "amd64"
 mixins = ["binpkg", "base", "tsshd", "tools", "hardening"]
 
 [hardware]
-binhost = "official"
-gentoo_mirror = "official"
 make_jobs = 4
+
+[portage]
+binhost = "official"
+mirror = "official"
 emerge_jobs = 4
 
 [portage.keywords]
