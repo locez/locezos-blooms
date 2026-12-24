@@ -63,6 +63,7 @@ base_profile = "gentoo:default/linux/amd64/23.0/desktop/plasma/systemd"
 emerge_jobs = 4
 packages = [
   "app-admin/eclean-kernel",
+  "app-portage/mortis",
   "dev-util/bbe",
   "gui-wm/denial-bin",
   "media-libs/nvidia-vaapi-driver",

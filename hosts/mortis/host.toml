@@ -4,7 +4,7 @@
 
 [host]
 arch = "arm64"
-mixins = ["base", "containers"]
+mixins = ["mortis", "base", "containers"]
 
 [hardware]
 cpu_flags = [

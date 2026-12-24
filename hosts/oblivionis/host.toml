@@ -4,7 +4,7 @@
 
 [host]
 arch = "amd64"
-mixins = ["binpkg", "base", "tools", "hardening"]
+mixins = ["binpkg", "mortis", "base", "tools", "hardening"]
 
 [hardware]
 make_jobs = 4
